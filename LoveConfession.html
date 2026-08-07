@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveConnect ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+}
+
+header{
+background:#ff4d6d;
+padding:15px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+background:white;
+padding:10px;
+}
+
+nav button{
+padding:10px 18px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+font-weight:bold;
+}
+
+.page{
+display:none;
+padding:30px;
+max-width:700px;
+margin:auto;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+color:#333;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.submit{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.submit:hover{
+background:#ff2d55;
+}
+
+h2{
+margin-bottom:15px;
+color:#ff4d6d;
+}
+
+.confession{
+background:#ffe8ee;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+}
+
+footer{
+margin-top:40px;
+padding:15px;
+text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+❤️ LoveConnect
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('register')">Register</button>
+<button onclick="showPage('login')">Login</button>
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('send')">Send</button>
+<button onclick="showPage('inbox')">Inbox</button>
+</nav>
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<div class="card">
+
+<h2>Welcome to LoveConnect ❤️</h2>
+
+<p>
+Share your feelings with confidence.
+Create an account, log in, write a confession,
+and receive messages from friends.
+</p>
+
+<br>
+
+<button class="submit" onclick="showPage('register')">
+Get Started
+</button>
+
+</div>
+
+</div>
+
+<!-- REGISTER -->
+
+<div id="register" class="page">
+
+<div class="card">
+
+<h2>Create Account</h2>
+
+<input type="text" placeholder="Username">
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<input type="password" placeholder="Confirm Password">
+
+<button class="submit"
+onclick="alert('Demo only. Account not saved.')">
+Register ❤️
+</button>
+
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="login" class="page">
+
+<div class="card">
+
+<h2>Login</h2>
+
+<input type="text" placeholder="Username">
+
+<input type="password" placeholder="Password">
+
+<button class="submit"
+onclick="showPage('dashboard')">
+Login
+</button>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="page">
+
+<div class="card">
+
+<h2>Dashboard</h2>
+
+<p>Welcome to LoveConnect ❤️</p>
+
+<br>
+
+<button class="submit"
+onclick="showPage('send')">
+Write a Confession
+</button>
+
+<br><br>
+
+<button class="submit"
+onclick="showPage('inbox')">
+Open Inbox
+</button>
+
+</div>
+
+</div>
+
+<!-- SEND -->
+
+<div id="send" class="page">
+
+<div class="card">
+
+<h2>Send Confession ❤️</h2>
+
+<input type="text" id="receiver"
+placeholder="Recipient Name">
+
+<textarea
+id="message"
+placeholder="Write your confession..."></textarea>
+
+<button class="submit"
+onclick="sendConfession()">
+Send ❤️
+</button>
+
+</div>
+
+</div>
+
+<!-- INBOX -->
+
+<div id="inbox" class="page">
+
+<div class="card">
+
+<h2>Inbox ❤️</h2>
+
+<div id="messages">
+
+<p>No confessions yet.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+LoveConnect © 2026
+
+</footer>
+
+<script>
+
+function showPage(id){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+function sendConfession(){
+
+let receiver=document.getElementById("receiver").value;
+
+let message=document.getElementById("message").value;
+
+if(receiver=="" || message==""){
+
+alert("Please complete the form.");
+
+return;
+
+}
+
+let inbox=document.getElementById("messages");
+
+inbox.innerHTML +=
+
+`<div class="confession">
+<b>To:</b> ${receiver}<br><br>
+${message}
+</div>`;
+
+document.getElementById("receiver").value="";
+document.getElementById("message").value="";
+
+alert("Confession sent! (Demo)");
+
+showPage("inbox");
+
+}
+
+</script>
+
+</body>
+</html>
